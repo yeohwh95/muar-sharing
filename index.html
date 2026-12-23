@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Muar AI Free Sharing — Benjamin Yeoh × Braden (bossfree.co)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+SC:wght@500;700;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --purple: #6D00FF;
@@ -20,9 +21,25 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
-    background: #111; font-family: 'Montserrat', -apple-system, 'Arial Black', Arial, sans-serif;
+    background: #111;
+    font-family: 'Montserrat', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, 'Arial Black', Arial, sans-serif;
     user-select: none;
   }
+
+  /* CJK typography refinements */
+  body.lang-zh .giant { letter-spacing: 0.01em; line-height: 1.14; font-size: 98px; }
+  body.lang-zh .vid-head { letter-spacing: 0.01em; line-height: 1.14; font-size: 66px; }
+  body.lang-zh .hero-head { letter-spacing: 0.01em; line-height: 1.14; font-size: 50px; }
+  body.lang-zh .lvid-head { letter-spacing: 0.01em; line-height: 1.14; font-size: 48px; }
+  body.lang-zh .med-head { letter-spacing: 0.01em; line-height: 1.16; font-size: 52px; }
+  body.lang-zh .gift-head { letter-spacing: 0.01em; line-height: 1.16; font-size: 46px; }
+  body.lang-zh .num-label { letter-spacing: 0.02em; font-size: 56px; }
+  body.lang-zh .kicker { letter-spacing: 0.12em; }
+  body.lang-zh .subline { line-height: 1.48; }
+  body.lang-zh .c2-title, body.lang-zh .c3-title, body.lang-zh .c4-title, body.lang-zh .ws-title { line-height: 1.2; }
+  body.lang-zh .c2-desc, body.lang-zh .c3-desc, body.lang-zh .c4-desc, body.lang-zh .sc-txt, body.lang-zh .ws-desc { line-height: 1.48; }
+  body.lang-zh .g-row { grid-template-columns: 190px 1fr; }
+  body.lang-zh .agent-tag b { min-width: 175px; }
 
   #stage-wrap {
     position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -213,7 +230,7 @@
   .qm b { display: block; font-size: 44px; font-weight: 900; line-height: 1; margin-bottom: 8px; }
   .qm span { font-size: 17px; font-weight: 700; color: #CBD5E1; }
   .qt-log {
-    background: #141826; border-radius: 14px; padding: 18px 22px; font-family: 'JetBrains Mono', monospace;
+    background: #141826; border-radius: 14px; padding: 18px 22px; font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
     font-size: 18px; line-height: 1.65; color: #E2E8F0;
   }
   .qt-log b { color: #34D399; }
@@ -409,18 +426,51 @@
     letter-spacing: 0.04em; box-shadow: 0 16px 40px rgba(0,0,0,0.28);
   }
 
+  /* Language Toggle (Top-right pill + HUD integration) */
+  #lang-float {
+    position: fixed; top: 12px; right: 16px; z-index: 999;
+    display: flex; align-items: center; gap: 3px;
+    background: rgba(15,15,20,0.86); backdrop-filter: blur(8px);
+    padding: 4px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    transition: opacity 0.2s ease;
+  }
+  body.fs #lang-float { opacity: 0.35; }
+  body.fs #lang-float:hover { opacity: 1; }
+  .lang-btn {
+    background: transparent; color: rgba(255,255,255,0.75); border: 0;
+    border-radius: 999px; padding: 5px 13px; font-family: inherit;
+    font-size: 12px; font-weight: 900; cursor: pointer; letter-spacing: 0.05em;
+    transition: background 0.15s, color 0.15s;
+  }
+  .lang-btn:hover { color: #fff; }
+  .lang-btn.active { background: var(--yellow); color: #0A0A0A; }
+
   /* Review Toolbar */
   #hud {
-    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 999; display: flex; gap: 8px;
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 999;
+    display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; max-width: 96vw;
     background: rgba(15,15,20,0.86); backdrop-filter: blur(8px); padding: 6px 12px;
     border-radius: 999px; border: 1px solid rgba(255,255,255,0.16);
   }
   #hud button {
     background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.22);
     border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 12px;
-    font-weight: 800; cursor: pointer; letter-spacing: 0.06em;
+    font-weight: 800; cursor: pointer; letter-spacing: 0.06em; white-space: nowrap;
   }
   #hud button:hover, #hud button.on { background: var(--purple); border-color: var(--purple); }
+  #hud .hud-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.22); margin: 0 2px; flex-shrink: 0; }
+  #hud .hud-lang {
+    display: inline-flex; align-items: center; gap: 2px;
+    background: rgba(255,255,255,0.08); border-radius: 999px; padding: 2px;
+  }
+  #hud .hud-lang button {
+    border: 0; padding: 4px 11px; color: rgba(255,255,255,0.75);
+  }
+  #hud .hud-lang button.active {
+    background: var(--yellow); color: #0A0A0A;
+  }
   body.fs #hud { display: none; }
 
   /* Speaker Notes Drawer */
@@ -442,8 +492,9 @@
   #grid-head {
     position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #14141C;
     border-bottom: 1px solid #2A2A38; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 28px; color: #fff; font-weight: 800; z-index: 1001;
+    padding: 0 28px; color: #fff; font-weight: 800; z-index: 1001; gap: 16px;
   }
+  #grid-head-right { display: flex; align-items: center; gap: 12px; }
   #grid-items {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
   }
@@ -460,39 +511,85 @@
     position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.82); color: #fff;
     font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 6px; z-index: 5;
   }
+  @media (max-width: 640px) {
+    #hud { gap: 4px; padding: 5px 8px; }
+    #hud button { padding: 5px 9px; font-size: 11px; }
+    #btn-fs { display: none; }
+  }
 </style>
 </head>
 <body>
+  <div id="lang-float" role="group" aria-label="Language Switcher" title="Switch Language (L)">
+    <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+  </div>
+
   <div id="hud">
-    <button onclick="prev()">← PREV</button>
+    <button id="btn-prev" onclick="prev()">← PREV</button>
     <button id="btn-cnt" onclick="toggleGrid()">01 / 33</button>
-    <button onclick="next()">NEXT →</button>
+    <button id="btn-next" onclick="next()">NEXT →</button>
     <button id="btn-grid" onclick="toggleGrid()">GRID (G)</button>
-    
-    <button onclick="toggleFS()">FULL (F)</button>
+    <button id="btn-fs" onclick="toggleFS()">FULL (F)</button>
   </div>
 
   <div id="stage-wrap">
     <div id="stage" class="t-black">
       <div id="content" style="width:100%;height:100%"></div>
-      <div class="brand-foot">MUAR FREE SHARING &bull; BENJAMIN YEOH &times; BRADEN</div>
+      <div class="brand-foot" id="brand-foot">MUAR FREE SHARING &bull; BENJAMIN YEOH &times; BRADEN</div>
       <div class="slide-count" id="scount">01 / 33</div>
       <div id="prog-bar" style="width:3%"></div>
     </div>
   </div>
 
-  <div id="notes-box"><span>SPEAKER NOTES:</span><em id="notes-txt" style="font-style:normal"></em></div>
+  <div id="notes-box"><span id="notes-lbl">SPEAKER NOTES:</span><em id="notes-txt" style="font-style:normal"></em></div>
 
   <div id="grid-modal">
     <div id="grid-head">
-      <div>MUAR FREE SHARING — ALL 33 SLIDES (Tap Any Slide to Jump)</div>
-      <button onclick="toggleGrid()" style="background:#EC4899;color:#fff;border:0;padding:8px 18px;border-radius:999px;font-weight:900;cursor:pointer">CLOSE (ESC / G)</button>
+      <div id="grid-title">MUAR FREE SHARING — ALL 33 SLIDES (Tap Any Slide to Jump)</div>
+      <div id="grid-head-right">
+        <div class="hud-lang" style="display:inline-flex;gap:2px;background:rgba(255,255,255,0.1);padding:3px;border-radius:999px">
+          <button class="lang-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">中文</button>
+        </div>
+        <button id="grid-close" onclick="toggleGrid()" style="background:#EC4899;color:#fff;border:0;padding:8px 18px;border-radius:999px;font-weight:900;cursor:pointer">CLOSE (ESC / G)</button>
+      </div>
     </div>
     <div id="grid-items"></div>
   </div>
 
 <script>
-const SLIDES = [
+const UI = {
+  en: {
+    htmlLang: "en",
+    docTitle: "Muar AI Free Sharing — Benjamin Yeoh × Braden (bossfree.co)",
+    brandFoot: "MUAR FREE SHARING • BENJAMIN YEOH × BRADEN",
+    prev: "← PREV",
+    next: "NEXT →",
+    grid: "GRID (G)",
+    full: "FULL (F)",
+    gridTitle: "MUAR FREE SHARING — ALL 33 SLIDES (Tap Any Slide to Jump)",
+    gridClose: "CLOSE (ESC / G)",
+    notesLabel: "SPEAKER NOTES:",
+    noNotes: "No notes for this slide.",
+    copied: "COPIED ✓"
+  },
+  zh: {
+    htmlLang: "zh-Hans",
+    docTitle: "麻坡 AI 免费分享会 — Benjamin Yeoh × Braden (bossfree.co)",
+    brandFoot: "麻坡 AI 免费分享会 • BENJAMIN YEOH × BRADEN",
+    prev: "← 上一页",
+    next: "下一页 →",
+    grid: "总览 (G)",
+    full: "全屏 (F)",
+    gridTitle: "麻坡 AI 免费分享会 — 全部 33 页幻灯片（点击任意一页跳转）",
+    gridClose: "关闭 (ESC / G)",
+    notesLabel: "讲师备注：",
+    noNotes: "本页无备注。",
+    copied: "已复制 ✓"
+  }
+};
+
+const SLIDES_EN = [
   /* ===== OPENING (1-3) ===== */
   {
     theme: "black",
@@ -1050,7 +1147,7 @@ const SLIDES = [
     `
   },
 
-  /* ===== THE PIVOT + PRACTICAL SKILL LESSON + FREE GIFTS + WORKSHOP CTA (21-32) ===== */
+  /* ===== THE PIVOT + PRACTICAL SKILL LESSON + FREE GIFTS + WORKSHOP CTA (21-33) ===== */
   {
     theme: "purple",
     notes: "",
@@ -1367,9 +1464,941 @@ const SLIDES = [
   }
 ];
 
-let idx = 0, gridBuilt = false;
+const SLIDES_ZH = [
+  /* ===== 开场 (1-3) ===== */
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">麻坡 AI 免费分享会 &bull; BENJAMIN YEOH &times; BRADEN</div>
+        <h1 class="giant">你的竞争对手<br><span class="hl-pink">早就不再手打提示词了。</span></h1>
+        <div class="subline">2026 真实 AI 视频与商业实战案例 &mdash; 专为贸易与家具厂老板打造</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="vid-slide">
+        <div class="vid-phone">
+          <video controls playsinline preload="metadata" poster="assets/client-office-poster.jpg">
+            <source src="assets/client-office-ai-agents.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="vid-right">
+          <div class="kicker" style="color:#FFD600">视频 #1 &bull; 真实马来西亚办公室（不是硅谷！）</div>
+          <h2 class="vid-head">我一走进去就忍不住惊呼：<br><span class="hl-yellow">&ldquo;OH MY GOD!&rdquo;</span></h2>
+          <div class="agent-tags">
+            <div class="agent-tag"><b>CODY (AI)</b><span>实时自动回复合作伙伴消息</span></div>
+            <div class="agent-tag"><b>MR. SPACE (AI)</b><span>实时自动核查员工出勤考勤</span></div>
+            <div class="agent-tag"><b>FAISAL (AI)</b><span>实时自动调度公司车辆派单</span></div>
+          </div>
+          <div class="vid-punch">当马来西亚本土办公室都已经跑起这面 AI 员工墙&hellip;&hellip;我们还落后多远？</div>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">今晚主讲人</div>
+        <div class="mega-num hl-purple">500+</div>
+        <div class="num-label">亲自走进过 500 多家企业。</div>
+        <div class="subline">Benjamin Yeoh (bossfree.co) &bull; 老板，别再天天手打 Prompt 了 &mdash; 亲眼看看 2026 年 AI 到底能干什么！</div>
+      </div>
+    `
+  },
+
+  /* ===== 案例 1–4：家具与贸易核心场景 (4-7) ===== */
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="hero-img-slide">
+        <div class="hero-top">
+          <div class="kicker" style="color:#FFD600">案例 #1 &bull; 家具前期概念图与尺寸图</div>
+          <h2 class="hero-head" style="color:#fff">10 秒手绘草图 &rarr; <span class="hl-yellow">30 秒出 3D 效果图 + 三视图！</span></h2>
+        </div>
+        <div class="hero-frame">
+          <img src="assets/furniture-sketch-to-3d.jpg" alt="10 秒手绘草图 30 秒变成 3D 效果图与工程尺寸图" />
+        </div>
+        <div class="hero-cap">旧做法：等绘图员画 3&ndash;5 天 &bull; 2026 新做法：5 分钟内把 3D 概念图发给买家！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="margin-bottom:8px">案例 #2 &bull; 视频 #2（实时 3D 家具 CAD 演示）</div>
+            <h2 class="lvid-head">丢进 1 张照片 &rarr; AI 生成<span class="hl-purple">可编辑 3D CAD！</span></h2>
+          </div>
+          <div class="live-badge">▶ 点击播放 (30秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player">
+            <video controls playsinline preload="metadata" poster="assets/furniture-3d-poster.jpg">
+              <source src="assets/furniture-3d-ai-clip.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#6D00FF">
+              <div class="sc-k">欧派 OPPEIN（吉隆坡 &bull; 槟城 &bull; 沙巴）</div>
+              <div class="sc-big hl-purple">30 分钟</div>
+              <div class="sc-txt">平面图 &rarr; 3D 效果图 + BOM 用料清单 + 马币报价（比传统画图<b>快 80%</b>！）。</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#FF1744">
+              <div class="sc-k">货柜订单的残酷问题</div>
+              <div class="sc-big hl-red">周一 vs 周四</div>
+              <div class="sc-txt">对手周一早上 10:30 带 3D 图报价；你周四才报。这一柜谁拿走？</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">Rayon、Fabivo 等工具几分钟就能把客户参考图变成可编辑 3D 模型和车间下料单！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="hero-img-slide">
+        <div class="hero-top">
+          <div class="kicker" style="color:#00C853">案例 #3 &bull; 别再花 RM 8,000 拍一次产品目录</div>
+          <h2 class="hero-head" style="color:#fff">1 张普通仓库手机照 &rarr; <span class="hl-green">60 秒变奢华棚拍大片！</span></h2>
+        </div>
+        <div class="hero-frame" style="border-color:#00C853;box-shadow:0 24px 70px rgba(0,200,83,0.28)">
+          <img src="assets/factory-photo-to-studio-ad.jpg" alt="仓库栈板手机原图 60 秒变成高端影棚家具广告图" />
+        </div>
+        <div class="hero-cap" style="color:#00E676;border-color:rgba(0,230,118,0.45);background:rgba(0,230,118,0.12)">同一张椅子。不用搬去影棚、不用等设计师排期，立刻生成外贸产品目录！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="trade-slide">
+        <div>
+          <div class="kicker" style="margin-bottom:8px">案例 #4 &bull; 贸易自动报价 &amp; 24/7 全天候温和催款</div>
+          <h2 class="lvid-head" style="margin-bottom:22px">AI <span class="hl-purple">38 秒出报价</span>，日夜帮你客气追账单！</h2>
+        </div>
+        <div class="trade-grid">
+          <div class="wa-phone">
+            <div class="wa-bar"><span>阿成五金行（逾期 35 天）</span><span style="font-size:15px;opacity:0.85">AI 草稿 &bull; 24/7</span></div>
+            <div class="wa-body">
+              <div class="wa-msg wa-out">
+                <div class="wa-who">AI 账务专员 <span>9:05 AM</span></div>
+                <div class="wa-txt">早安阿成！温和提醒单号 #INV-2084（RM 18,500，已逾期 35 天），附上 PDF 副本 &mdash; 请问能确认一下转账日期吗？方便我们帮您留住周五的木材档期 🙏</div>
+              </div>
+              <div class="wa-msg wa-in">
+                <div class="wa-who">阿成（客户） <span>9:12 AM</span></div>
+                <div class="wa-txt">不好意思老板！Email 漏看了。会计今天下午 3 点前把 RM 18,500 转过去 👍</div>
+              </div>
+              <div class="wa-msg wa-out">
+                <div class="wa-who">AI 账务专员 <span>9:12 AM</span></div>
+                <div class="wa-txt">谢谢阿成！收到转账单后，我马上为您锁定周五早上 10 点的罗里发车。</div>
+              </div>
+            </div>
+          </div>
+          <div class="quote-term">
+            <div class="qt-head">
+              <div class="qt-title">⚡ B2B 贸易行业 AI 实战数据 (2025&ndash;2026)</div>
+              <div class="qt-badge">实测回报</div>
+            </div>
+            <div class="qt-metrics">
+              <div class="qm" style="border-top-color:#FFD600"><b class="hl-yellow">38 秒</b><span>60 项询价单报价（原需 4 小时+）</span></div>
+              <div class="qm" style="border-top-color:#00C853"><b class="hl-green">12&rarr;34%</b><span>报价成交率（翻近 3 倍！）</span></div>
+              <div class="qm" style="border-top-color:#EC4899"><b class="hl-pink">-80%</b><span>行政与追账工时大幅减少</span></div>
+            </div>
+            <div class="qt-log">
+              <div>&gt; 09:01 AM &nbsp;<b>[读取]</b> 收到客户 60 行询价单 PDF</div>
+              <div>&gt; 09:01 AM &nbsp;<b>[核价]</b> 自动比对最新木料与阶梯价表</div>
+              <div>&gt; 09:02 AM &nbsp;<b>[起草]</b> 规范马币报价单已存入 Gmail 草稿箱</div>
+              <div>&gt; 09:05 AM &nbsp;<b>[追账]</b> 已礼貌跟进 14 张逾期未付发票</div>
+              <div style="color:#FFD600;margin-top:6px">&gt; 状态：<b>每位文员每周省 16 小时 &mdash; 追账完全不尴尬！</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===== 2026 年 12 月爆火模型：SKYDIVE、GPT-6.3 ASTRA、CLAUDE DUET (8-12) ===== */
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="color:#FFD600;margin-bottom:8px">案例 #5 &bull; 视频 #3（2026 年 12 月 14 日全网刷屏）</div>
+            <h2 class="lvid-head" style="color:#fff">OpenAI <span class="hl-yellow">Skydive</span>：开口说话 &rarr; 鼠标自动快 20 倍！</h2>
+          </div>
+          <div class="live-badge">▶ 点击播放 (35秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player">
+            <video controls playsinline preload="metadata" poster="assets/skydive-poster.jpg">
+              <source src="assets/skydive-clip.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#FFD600">
+              <div class="sc-k">全网震撼的速度</div>
+              <div class="sc-big hl-yellow">快 17&ndash;26 倍</div>
+              <div class="sc-txt" style="color:#E2E8F0">只要开口说话或举起一张手写纸条 &mdash; AI 自己点鼠标、开软件、填表格！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#FF1744">
+              <div class="sc-k">令人冷汗的翻车名场面</div>
+              <div class="sc-big hl-red">没有刹车</div>
+              <div class="sc-txt" style="color:#E2E8F0">快到差点直接点下<b>&ldquo;付款 PAY&rdquo;</b>，还在未经审批的情况下直接对外发帖！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">没有公司 SOP 和安全刹车的超快 AI = 一辆没有方向盘的法拉利！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="color:#38BDF8;margin-bottom:8px">案例 #6 &bull; 视频 #4（2026 年 12 月 11 日全网刷屏）</div>
+            <h2 class="lvid-head" style="color:#fff">整支宣传片都是 <span style="color:#38BDF8">GPT-6.3 Astra</span> 自己做的！</h2>
+          </div>
+          <div class="live-badge" style="background:#2563EB">▶ 点击播放 (35秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#2563EB">
+            <video controls playsinline preload="metadata" poster="assets/astra-official-poster.jpg">
+              <source src="assets/astra-official.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#38BDF8">
+              <div class="sc-k">持续自主运行模式</div>
+              <div class="sc-big" style="color:#38BDF8">连续干数小时</div>
+              <div class="sc-txt" style="color:#E2E8F0">不用人盯着，自己连续工作好几个小时 &mdash; 做动画、建 3D 模型、搭整套系统！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#FFD600">
+              <div class="sc-k">原生看视频 + 听声音</div>
+              <div class="sc-big hl-yellow">能看会听</div>
+              <div class="sc-txt" style="color:#E2E8F0">直接看懂工厂巡查视频、听懂老板语音语气 &mdash; 完全不用手打字！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">OpenAI 自己的发布视频就是由 GPT-6.3 Astra 亲手制作 &mdash; 此刻正在 YouTube 和 TikTok 疯狂刷屏！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="margin-bottom:8px">案例 #7 &bull; GPT-6.3 ASTRA 一句话生成的真实商业软件</div>
+            <h2 class="lvid-head">省下 RM 5 万外包费：<span class="hl-purple">一句话造出系统！</span></h2>
+          </div>
+          <div class="live-badge" style="background:#00C853;color:#0A0A0A">100% 真实成品</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#00C853">
+            <img src="assets/astra-quoting-app.png" alt="GPT-6.3 Astra 一句话生成的马来西亚报价与利润守护网页系统" />
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#00C853">
+              <div class="sc-k">ASTRA 6.3 现场生成</div>
+              <div class="sc-big hl-green">60 秒</div>
+              <div class="sc-txt">完整的马来西亚报价系统：内置 <b>8% SST</b>、<b>利润红线预警</b>，一键导出 PDF！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#6D00FF">
+              <div class="sc-k">老板直接省下</div>
+              <div class="sc-big hl-purple">RM 50K+</div>
+              <div class="sc-txt">不用给软件公司 5 万马币，也永远不用每个账号每月交 RM 100 月租！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">连 YouTube 爆款视频都在展示：老板们几分钟就能做出公司专属内部工具！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="color:#FFD600;margin-bottom:8px">案例 #8 &bull; 视频 #5（ANTHROPIC 官方发布）</div>
+            <h2 class="lvid-head" style="color:#fff">认识 <span class="hl-yellow">Claude Duet</span>：你的 24/7 安全 AI 幕僚长！</h2>
+          </div>
+          <div class="live-badge" style="background:#6D00FF">▶ 点击播放 (45秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#FFD600">
+            <video controls playsinline preload="metadata" poster="assets/claude-duet-official-poster.jpg">
+              <source src="assets/claude-duet-official.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#FFD600">
+              <div class="sc-k">主动云端代理</div>
+              <div class="sc-big hl-yellow">主动先干活</div>
+              <div class="sc-txt" style="color:#E2E8F0">不等你发指令 &mdash; 云端自动运行，早上 8 点前就帮你准备好每日老板早报！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#00C853">
+              <div class="sc-k">专为老板安全设计</div>
+              <div class="sc-big hl-green">先请示再发</div>
+              <div class="sc-txt" style="color:#E2E8F0">不像冒失的 Skydive，Duet 发货、发邮件或付款前会停下来等老板点&ldquo;批准&rdquo;！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">2026 年 12 月 10 日全球上线 &mdash; 直接继承你的公司 Skills 与连接器（Gmail、日历、Google Drive）！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="margin-bottom:8px">案例 #9 &bull; 视频 #6（CLAUDE DUET 官方实操演示）</div>
+            <h2 class="lvid-head">Claude Duet 实战：<span class="hl-purple">全新的工作节奏。</span></h2>
+          </div>
+          <div class="live-badge" style="background:#6D00FF">▶ 点击播放 (40秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#6D00FF">
+            <video controls playsinline preload="metadata" poster="assets/claude-duet-rhythm-poster.jpg">
+              <source src="assets/claude-duet-rhythm.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#6D00FF">
+              <div class="sc-k">跨软件统一记忆</div>
+              <div class="sc-big hl-purple">一个大脑</div>
+              <div class="sc-txt">打通 Gmail、Google 日历、Drive 与 Slack，重要订单与跟进再也不遗漏！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#EC4899">
+              <div class="sc-k">我们一起动手搭出来</div>
+              <div class="sc-big hl-pink">实战工作坊</div>
+              <div class="sc-txt">在麻坡半天实战工作坊里，带你亲手安全上线属于你的 Claude Duet！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">以后早上醒来，不再面对 80 封未读邮件 &mdash; 而是直接审阅 AI 写好的草稿，点一下&ldquo;批准&rdquo;！</div>
+      </div>
+    `
+  },
+
+  /* ===== 另外 8 个让老板坐不住的真实案例 (13-20) ===== */
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="color:#EC4899;margin-bottom:8px">案例 #10 &bull; 视频 #7（中国 24/7 AI 数字人直播展厅）</div>
+            <h2 class="lvid-head" style="color:#fff">中国 AI 虚拟主播：<span class="hl-pink">6 小时狂卖 RM 3,300 万！</span></h2>
+          </div>
+          <div class="live-badge">▶ 点击播放 (30秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#EC4899">
+            <video controls playsinline preload="metadata" poster="assets/china-ai-poster.jpg">
+              <source src="assets/china-ai-livestream.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#EC4899">
+              <div class="sc-k">罗永浩 &times; 百度数字人</div>
+              <div class="sc-big hl-pink">RM 3,300 万</div>
+              <div class="sc-txt" style="color:#E2E8F0">1,300 万人围观，6 小时卖 5,500 万人民币 &mdash; 全程零真人出镜，实时回答规格提问！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#00C853">
+              <div class="sc-k">京东深夜 AI 班次</div>
+              <div class="sc-big hl-green">70,000+ 家</div>
+              <div class="sc-txt" style="color:#E2E8F0">商家用 <b>10% 成本</b>在半夜 12 点到早 7 点照常卖货，而大马展厅正在关灯睡觉！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">连罗永浩自己都在微博发帖感叹：&ldquo;数字人的效果把我吓到了。&rdquo;</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="margin-bottom:8px">案例 #11 &bull; 视频 #8（真实 AI 语音电话录音）</div>
+            <h2 class="lvid-head">AI 语音外呼专员：<span class="hl-purple">24/7 自动打电话约客户！</span></h2>
+          </div>
+          <div class="live-badge">▶ 现场试听 (35秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#6D00FF">
+            <video controls playsinline preload="metadata" poster="assets/ai-voice-call-poster.jpg">
+              <source src="assets/ai-voice-call.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="stat-card" style="border-left-color:#6D00FF">
+              <div class="sc-k">不到 1 秒极速回应</div>
+              <div class="sc-big hl-purple">&lt;1 秒</div>
+              <div class="sc-txt">带自然呼吸与语气 &mdash; 支持随时打断插话、实时查库存，并帮客户预约看展厅！</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#00C853">
+              <div class="sc-k">永不漏接电话</div>
+              <div class="sc-big hl-green">同时拨 100 通</div>
+              <div class="sc-txt">同一分钟内可同时拨打 100 个潜在客户，或一次性回访 100 张待定报价单！</div>
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">从不请病假、从不忘记跟进，下午 6 点后也绝不漏掉任何一个高意向买家！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="hero-img-slide">
+        <div class="hero-top">
+          <div class="kicker" style="color:#38BDF8">案例 #12 &bull; 家具厂 AI 视觉质检 (QC)</div>
+          <h2 class="hero-head" style="color:#fff">AI 镜头识别木材裂纹：<span style="color:#38BDF8">准确率高达 99.2%！</span></h2>
+        </div>
+        <div class="hero-frame" style="border-color:#38BDF8;box-shadow:0 24px 70px rgba(56,189,248,0.28)">
+          <img src="assets/ai-wood-qc-vision.jpg" alt="家具生产线 AI 视觉激光木材裂纹质检" />
+        </div>
+        <div class="hero-cap" style="color:#38BDF8;border-color:rgba(56,189,248,0.45);background:rgba(56,189,248,0.12)">漏检率直降 90% &bull; 产线提速 22% &bull; 4&ndash;6 个月回本（对比疲惫人眼仅 85% 准确率！）</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="lvid-slide">
+        <div class="lvid-top">
+          <div>
+            <div class="kicker" style="color:#00C853;margin-bottom:8px">案例 #13 &bull; 视频 #9（175+ 种语言出海谈生意）</div>
+            <h2 class="lvid-head" style="color:#fff">讲 10 秒中文 &rarr; <span class="hl-green">直接向全球买家做推介！</span></h2>
+          </div>
+          <div class="live-badge" style="background:#00C853;color:#0A0A0A">▶ 看口型同步 (34秒)</div>
+        </div>
+        <div class="lvid-body">
+          <div class="lvid-player" style="border-color:#00C853">
+            <video controls playsinline preload="metadata" poster="assets/heygen-translate-poster.jpg">
+              <source src="assets/heygen-translate.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="lvid-side">
+            <div class="lvid-player" style="flex:1;border-color:#6D00FF;background:#0E111B">
+              <img src="assets/ai-multilingual-export-boss.jpg" alt="马来西亚家具老板多语言出口视频演示" style="object-fit:contain;background:#0E111B" />
+            </div>
+          </div>
+        </div>
+        <div class="lvid-foot">不再怕英文不流利 &mdash; 麻坡工厂老板直接用海外买家的母语，自信拿下出口货柜单！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker">案例 #14 &bull; 沃尔玛 WALMART &times; PACTUM AI 自动采购谈判</div>
+        <h2 class="med-head">AI 自动与 <span class="hl-purple">2,000 家供应商</span> 谈价格、签合约！</h2>
+        <div class="card3-grid">
+          <div class="c3" style="border-top:10px solid #6D00FF">
+            <div class="c3-pill" style="background:#6D00FF">自动成交率</div>
+            <div class="c3-num hl-purple">68%</div>
+            <div class="c3-desc">平均 <b>11 天</b> 全自动谈妥真实供应合约，全程无需人工来回拉锯讲价。</div>
+          </div>
+          <div class="c3" style="border-top:10px solid #00C853">
+            <div class="c3-pill" style="background:#00C853;color:#0A0A0A">直接省成本</div>
+            <div class="c3-num hl-green">直省 3%</div>
+            <div class="c3-desc">帮采购压低进货价、拉长账期，把人工顾不过来的中小供应商全部管起来！</div>
+          </div>
+          <div class="c3" style="border-top:10px solid #EC4899">
+            <div class="c3-pill" style="background:#EC4899">供应商满意度</div>
+            <div class="c3-num hl-pink">83% 好评</div>
+            <div class="c3-desc">供应商反而更喜欢跟冷静、透明的 AI 谈条件，不喜欢真人电话里的紧张施压！</div>
+          </div>
+        </div>
+        <div class="foot-bar">想象一下：你睡觉时，AI 正在帮你跟 50 家木料、纸箱、物流小供应商自动谈价！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker" style="color:#FFD600">案例 #15 &amp; #16 &bull; 真实中小企业后台降本增效</div>
+        <h2 class="med-head" style="color:#fff">告别手工录单 + <span class="hl-yellow">克隆老板的报价大脑！</span></h2>
+        <div class="card2-grid">
+          <div class="c2" style="border-top:10px solid #00C853">
+            <div class="c2-pill" style="background:#00C853;color:#0A0A0A">案例 #15 &bull; AI 账务核对 (PO vs DO vs 账单)</div>
+            <div class="c2-num hl-green">录单减 85%</div>
+            <div class="c2-title">自动揪出供应商暗中加价</div>
+            <div class="c2-desc" style="color:#CBD5E1">AI 批量读取 500 份杂乱的供应商 PDF 与送货单，自动核对 PO，抓出偷偷涨价 5% 的异常项，直接对接 AutoCount / Xero / SQL！</div>
+          </div>
+          <div class="c2" style="border-top:10px solid #6D00FF">
+            <div class="c2-pill" style="background:#6D00FF">案例 #16 &bull; 马来西亚老板报价克隆</div>
+            <div class="c2-num hl-yellow">93% 吻合</div>
+            <div class="c2-title">等老板报价 3 天 &rarr; 30 秒搞定！</div>
+            <div class="c2-desc" style="color:#CBD5E1">以前定制单只有老板能报。喂入 1 年历史报价 &rarr; 实测 100 张旧单：<b>准确率 93%</b>（员工凭感觉猜只有 54%！），现在员工 30 秒就能出草稿！</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker">案例 #17 &amp; #18 &bull; 24/7 成交机器人 + RM 0.10 老板风控雷达</div>
+        <h2 class="med-head"><span class="hl-purple">晚上 11:32 照样成交</span> + 60 秒抓出合约陷阱！</h2>
+        <div class="card2-grid">
+          <div class="c2" style="border-top:10px solid #EC4899">
+            <div class="c2-pill" style="background:#EC4899">案例 #17 &bull; 24/7 WHATSAPP 销售 AI</div>
+            <div class="c2-num hl-pink">8 秒秒回</div>
+            <div class="c2-title">每年省下或增收 RM 10 万+</div>
+            <div class="c2-desc">员工傍晚 6 点下班，AI 晚上 11:32 用 8 秒秒回大马买家（4 名文员月薪 RM15.2k vs AI 月费 RM1.5k）&mdash; 筛出高意向大客直接转人工！</div>
+          </div>
+          <div class="c2" style="border-top:10px solid #2563EB">
+            <div class="c2-pill" style="background:#2563EB">案例 #18 &bull; 简历与出口标书过滤器</div>
+            <div class="c2-num" style="color:#2563EB">RM 0.10</div>
+            <div class="c2-title">60 秒扫完 200 份简历或 50 页标书</div>
+            <div class="c2-desc">一分钟筛完 200 份求职简历，或速读 50 页欧美买家英文标书 &mdash; 签字前自动标出隐藏罚款条款、账期陷阱与风险红旗！</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker" style="color:#FFD600">案例 #19 &amp; #20 &bull; 全球大厂标杆实证</div>
+        <h2 class="med-head" style="color:#fff">连十亿级巨头都已<span class="hl-yellow">围绕 AI 代理重构公司</span></h2>
+        <div class="card2-grid">
+          <div class="c2" style="border-top:10px solid #00C853">
+            <div class="c2-pill" style="background:#00C853;color:#0A0A0A">案例 #19 &bull; KLARNA 客服体系</div>
+            <div class="c2-num hl-green">顶 700+ 人</div>
+            <div class="c2-title">每月 230 万次对话，2 分钟内解决</div>
+            <div class="c2-desc" style="color:#CBD5E1">客户等待时间从 <b>11 分钟降到 2 分钟</b>（成本降 40%）。核心启示：<b>AI 吃掉 80% 重复琐事 + 真人专攻 20% VIP 大单！</b></div>
+          </div>
+          <div class="c2" style="border-top:10px solid #FFD600">
+            <div class="c2-pill" style="background:#FFD600;color:#0A0A0A">案例 #20 &bull; DUOLINGO AI 工作流</div>
+            <div class="c2-num hl-yellow">12 年 &rarr; 1 年</div>
+            <div class="c2-title">12 个月上线 148 门全新课程</div>
+            <div class="c2-desc" style="color:#CBD5E1">靠的不是随便问 AI，而是标准化的 AI 工作流 &mdash; 同一批核心团队，<b>1 年干完过去 12 年的产出！</b></div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+
+  /* ===== 转折 + 实用 SKILL 教学 + 免费礼物 + 工作坊 CTA (21-33) ===== */
+  {
+    theme: "purple",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">残酷但真实的商业真相</div>
+        <h1 class="giant">淘汰你的不是 AI。<br><span class="hl-yellow">而是比你快 10 倍的同行。</span></h1>
+        <div class="subline">不是因为他们更拼命加班 &mdash; 而是他们画图、报价、追账、卖货都比你快 10 倍。</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker">为什么很多老板试了 AI 一周 &mdash; 就放弃了？</div>
+        <h2 class="med-head">自己在 YouTube 瞎摸索：<span class="hl-red">又乱又有风险。</span></h2>
+        <div class="card3-grid">
+          <div class="c3" style="border-top:10px solid #FF1744">
+            <div class="c3-pill" style="background:#FF1744">踩坑 #1</div>
+            <div class="c3-title">50 个爆火工具</div>
+            <div class="c3-desc">Skydive？Astra？Duet？Rayon？HeyGen？老板浪费好几周乱试，却不知道哪 1 个真能赚钱。</div>
+          </div>
+          <div class="c3" style="border-top:10px solid #6D00FF">
+            <div class="c3-pill" style="background:#6D00FF">踩坑 #2</div>
+            <div class="c3-title">没有公司 SOP</div>
+            <div class="c3-desc">每次新开对话，AI 全忘了你的木材规格、阶梯价、MOQ 和账期 &mdash; 结果天天胡说八道！</div>
+          </div>
+          <div class="c3" style="border-top:10px solid #EC4899">
+            <div class="c3-pill" style="background:#EC4899">踩坑 #3</div>
+            <div class="c3-title">没有安全刹车</div>
+            <div class="c3-desc">没人敢自己把真实 Gmail、报价单和发票接上 AI，生怕它发错价格闯大祸！</div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">拨开所有噪音 &bull; 真正重要的只有这 3 块拼图</div>
+        <div class="eq-row eq-lg">
+          <div class="eq-box" style="background:#6D00FF">1. SKILLS 技能包<br><span style="font-size:20px;opacity:0.86;font-weight:700">你存好的公司 SOP</span></div>
+          <div class="eq-op">+</div>
+          <div class="eq-box" style="background:#EC4899">2. CONNECTORS 连接器<br><span style="font-size:20px;opacity:0.86;font-weight:700">Gmail &bull; Drive &bull; 日历</span></div>
+          <div class="eq-op">+</div>
+          <div class="eq-box" style="background:#00C853">3. CLAUDE DUET<br><span style="font-size:20px;opacity:0.9;font-weight:700">安全的 24/7 AI 代理</span></div>
+        </div>
+        <div class="subline">零代码。不用背复杂提示词。<b>只需要你的真实公司规则 + 老板安全刹车。</b></div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">今晚真正干货 &bull; 从第 1 块拼图开始</div>
+        <h1 class="giant">提示词 = 天天喊员工。<br><span class="hl-purple">SKILL = 公司标准 SOP。</span></h1>
+        <div class="subline">规则只需写一次 &rarr; 以后每次都交出 80 分以上成品，连新员工用也能立刻达标！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker" style="color:#FFD600">马上拍下来 &bull; 零代码制作 SKILL 万能公式</div>
+        <h2 class="med-head" style="color:#fff">用 <span class="hl-purple-bg">I.S.O.N.</span> 把任何岗位变成 AI 技能</h2>
+        <div class="card4-grid">
+          <div class="c4" style="border-top:10px solid #6D00FF">
+            <div><div class="c4-big hl-purple">I</div><div class="c4-title">输入 INPUT</div><div class="c4-desc">你丢给它什么（逾期发票记录、手绘草图照片，或 10 秒语音）</div></div>
+            <div class="c4-tag">丢进去的资料</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #2563EB">
+            <div><div class="c4-big" style="color:#38BDF8">S</div><div class="c4-title">步骤 STEPS</div><div class="c4-desc">按顺序 3&ndash;4 步执行（核对事实 &rarr; 标出缺失资料 &rarr; 生成草稿）</div></div>
+            <div class="c4-tag">固定执行顺序</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #EC4899">
+            <div><div class="c4-big hl-pink">O</div><div class="c4-title">输出 OUTPUT</div><div class="c4-desc">拿来就能用的格式（精简 WhatsApp、规格单或 3D 出图指令）</div></div>
+            <div class="c4-tag">最终成品格式</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #FF1744">
+            <div><div class="c4-big hl-red">N</div><div class="c4-title">禁止 NEVER</div><div class="c4-desc">老板硬红线 &mdash; 绝对不许瞎编价格、绝对不许私自给折扣！</div></div>
+            <div class="c4-tag">老板安全刹车</div>
+          </div>
+        </div>
+        <div class="foot-bar">只要一个新文员能照这 4 个格子干活，AI 就一定能次次做得稳准狠！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker">I.S.O.N. 实战示范 #1 / 3 &bull; 贸易与现金流</div>
+        <h2 class="med-head">技能 #1：<span class="hl-purple">逾期发票温和追账专员</span></h2>
+        <div class="card4-grid">
+          <div class="c4" style="border-top:10px solid #6D00FF">
+            <div><div class="c4-big hl-purple">I</div><div class="c4-title">输入 INPUT</div><div class="c4-desc">&ldquo;阿成五金行欠 RM 18,500，逾期 35 天 &mdash; 是老熟客。&rdquo;</div></div>
+            <div class="c4-tag">10 秒语音就行</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #2563EB">
+            <div><div class="c4-big" style="color:#2563EB">S</div><div class="c4-title">步骤 STEPS</div><div class="c4-desc">1) 选坚定但不伤和气语气。2) 匹配客户语言（中/英/巫）。3) 确认具体付款日。</div></div>
+            <div class="c4-tag">3 个简单步骤</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #EC4899">
+            <div><div class="c4-big hl-pink">O</div><div class="c4-title">输出 OUTPUT</div><div class="c4-desc">80 字以内的简短 WhatsApp &mdash; 礼貌、清晰、完全不尴尬，复制就能发！</div></div>
+            <div class="c4-tag">直接可发消息</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #FF1744">
+            <div><div class="c4-big hl-red">N</div><div class="c4-title">禁止 NEVER</div><div class="c4-desc">绝不篡改马币金额或银行户口。未经老板同意，绝不发律师函或法律威胁！</div></div>
+            <div class="c4-tag">老板安全刹车</div>
+          </div>
+        </div>
+        <div class="foot-bar">效果：老板或会计 3 分钟追完 15 笔逾期欠款，再也不用拖一整周不好意思开口！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker" style="color:#FFD600">I.S.O.N. 实战示范 #2 / 3 &bull; 家具制造厂</div>
+        <h2 class="med-head" style="color:#fff">技能 #2：<span class="hl-yellow">家具前期画图与规格单整理</span></h2>
+        <div class="card4-grid">
+          <div class="c4" style="border-top:10px solid #6D00FF">
+            <div><div class="c4-big hl-purple">I</div><div class="c4-title">输入 INPUT</div><div class="c4-desc">随手铅笔草图照片，或买家 WhatsApp：&ldquo;210&times;100cm 胡桃木餐桌，铁脚。&rdquo;</div></div>
+            <div class="c4-tag">照片 / WhatsApp</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #2563EB">
+            <div><div class="c4-big" style="color:#38BDF8">S</div><div class="c4-title">步骤 STEPS</div><div class="c4-desc">1) 整理长宽高、木材与涂装。2) 标出漏问的 MOQ/CBM/拆装坑。3) 写好 3D 出图指令。</div></div>
+            <div class="c4-tag">3 个简单步骤</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #EC4899">
+            <div><div class="c4-big hl-pink">O</div><div class="c4-title">输出 OUTPUT</div><div class="c4-desc">干净的一页客户规格单 + 30 秒 AI 3D 概念出图指令，先不用花钱找绘图员！</div></div>
+            <div class="c4-tag">规格单 + 3D 指令</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #FF1744">
+            <div><div class="c4-big hl-red">N</div><div class="c4-title">禁止 NEVER</div><div class="c4-desc">绝不瞎猜马币木料成本或 CBM。绝不把 AI 概念图冒充为最终 CNC 生产图纸！</div></div>
+            <div class="c4-tag">老板安全刹车</div>
+          </div>
+        </div>
+        <div class="foot-bar">效果：15 分钟内带着清晰规格单与 3D 效果图回复出口买家，告别苦等 3 天！</div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="grid-slide">
+        <div class="kicker">I.S.O.N. 实战示范 #3 / 3 &bull; 采购与供应商比价</div>
+        <h2 class="med-head">技能 #3：<span class="hl-purple">3 家供应商报价核查员</span></h2>
+        <div class="card4-grid">
+          <div class="c4" style="border-top:10px solid #6D00FF">
+            <div><div class="c4-big hl-purple">I</div><div class="c4-title">输入 INPUT</div><div class="c4-desc">直接丢进 3 份格式杂乱的供应商 PDF 报价单（橡胶木、包装纸箱或海运费）。</div></div>
+            <div class="c4-tag">3 份供应商 PDF</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #2563EB">
+            <div><div class="c4-big" style="color:#2563EB">S</div><div class="c4-title">步骤 STEPS</div><div class="c4-desc">1) 全部换算成同一单位/CBM。2) 对比账期与交期。3) 揪出隐藏附加费。</div></div>
+            <div class="c4-tag">3 个简单步骤</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #EC4899">
+            <div><div class="c4-big hl-pink">O</div><div class="c4-title">输出 OUTPUT</div><div class="c4-desc">一屏比价表 + 一句话拍板结论：&ldquo;选供应商 B &mdash; 本单立省 RM 4,200。&rdquo;</div></div>
+            <div class="c4-tag">一屏拍板结论</div>
+          </div>
+          <div class="c4" style="border-top:10px solid #FF1744">
+            <div><div class="c4-big hl-red">N</div><div class="c4-title">禁止 NEVER</div><div class="c4-desc">绝不盲目选最低价 &mdash; 如果木材等级更差或交期更慢，必须红字警告老板！</div></div>
+            <div class="c4-tag">老板安全刹车</div>
+          </div>
+        </div>
+        <div class="foot-bar">效果：每一单少踩 RM 3,000&ndash;RM 10,000 的隐藏附加费与算错账大坑！</div>
+      </div>
+    `
+  },
+  {
+    theme: "purple",
+    notes: "",
+    html: `
+      <div class="center-stack">
+        <div class="kicker">送给麻坡老板的免费大礼 &bull; 严选 324,000+ GITHUB 星标生态</div>
+        <h1 class="giant">今晚免费带走<br><span class="hl-yellow">老板专属 AI 技能包。</span></h1>
+        <div class="subline">我们定制的麻坡老板技能 (.ZIP) + 全球高星开源 GitHub 免费技能链接，点击即用！</div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="gift-slide">
+        <div class="gift-top">
+          <div class="gift-pill">免费技能 A &bull; 贸易与现金流</div>
+          <div class="gift-file">invoice-quote-chaser.zip</div>
+        </div>
+        <h2 class="gift-head">逾期发票 &amp; 报价单温和跟进神器（中 / 英 / 巫）</h2>
+        <div class="gift-box" id="skill-a">
+          <div class="g-row"><b>输入 INPUT</b><span>粘贴逾期发票或待定报价详情（或录一段 10 秒语音：客户名、RM 金额、逾期天数）。</span></div>
+          <div class="g-row"><b>步骤 STEPS</b><span>1) 按逾期阶段匹配语气（3 天温和 / 14 天坚定 / 30 天+ 老板出面）。2) 保持客气关系。3) 缺失资料标为 [核对]。4) 结尾明确询问 1 个具体付款/确认日期。</span></div>
+          <div class="g-row"><b>输出 OUTPUT</b><span>自动生成 3 个直接可发的 WhatsApp 与邮件版本（每版 90 字内，支持中/英/巫）&mdash; 追账零尴尬！</span></div>
+          <div class="g-row"><b>禁止 NEVER</b><span>绝不编造马币金额、发票号或银行账户。未经老板批准，绝不私自给折扣或延长账期。</span></div>
+        </div>
+        <div class="gh-links">
+          <a class="gh-chip" href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/invoice-organizer" target="_blank">
+            <div class="gh-chip-l">
+              <div class="gh-chip-repo">github.com/ComposioHQ/awesome-claude-skills</div>
+              <div class="gh-chip-sub">免费技能：<b>invoice-organizer</b> 与 <b>lead-research-assistant</b></div>
+            </div>
+            <div class="gh-chip-star">★ 82.0K</div>
+          </a>
+          <a class="gh-chip" href="https://github.com/alirezarezvani/claude-skills/tree/main/business-growth/skills/contract-and-proposal-writer" target="_blank">
+            <div class="gh-chip-l">
+              <div class="gh-chip-repo">github.com/alirezarezvani/claude-skills</div>
+              <div class="gh-chip-sub">免费技能：<b>contract-and-proposal-writer</b> 与 <b>month-end-close</b></div>
+            </div>
+            <div class="gh-chip-star">★ 31.5K</div>
+          </a>
+        </div>
+        <div class="gift-foot">
+          <div class="gift-tip">★ 今晚全部发在 Braden 的群里：麻坡定制 .ZIP + 全球高星 GitHub 开源链接！</div>
+          <a class="copy-btn" style="background:#FFD600;text-decoration:none;display:inline-flex;align-items:center" href="free-gift-skill/invoice-quote-chaser.zip" download>下载 .ZIP ↓</a><button class="copy-btn" onclick="copyBox('skill-a', this)">复制技能 A</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "black",
+    notes: "",
+    html: `
+      <div class="gift-slide">
+        <div class="gift-top">
+          <div class="gift-pill" style="background:#EC4899;color:#fff">免费技能 B &bull; 家具制造厂</div>
+          <div class="gift-file">furniture-upfront-drawing-spec.zip</div>
+        </div>
+        <h2 class="gift-head">家具前期画图 &amp; 规格整理神器（2 分钟搞定！）</h2>
+        <div class="gift-box" id="skill-b">
+          <div class="g-row"><b>输入 INPUT</b><span>上传手绘草图照片、买家参考图，或杂乱的 WhatsApp 尺寸与木料涂装备注。</span></div>
+          <div class="g-row"><b>步骤 STEPS</b><span>1) 结构化整理长宽高、木材、涂装与五金。2) 把漏问的工厂雷区（板厚、KD/CBM、MOQ）标为 [问买家]。3) 生成 30 秒 AI 3D 出图指令。4) 起草买家确认消息。</span></div>
+          <div class="g-row"><b>输出 OUTPUT</b><span>规范客户规格单 + 一键复制的棚拍 3D 渲染指令 + 三视图概念指令，先不用急着请绘图员！</span></div>
+          <div class="g-row"><b>禁止 NEVER</b><span>绝不瞎编马币报价或货柜 CBM。绝不声称 AI 概念图就是最终 CNC 生产图纸 &mdash; 必须标注&ldquo;仅作概念参考&rdquo;。</span></div>
+        </div>
+        <div class="gh-links">
+          <a class="gh-chip" href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank">
+            <div class="gh-chip-l">
+              <div class="gh-chip-repo">github.com/anthropics/skills</div>
+              <div class="gh-chip-sub">官方技能：<b>canvas-design</b>、<b>pdf</b> 与 <b>skill-creator</b></div>
+            </div>
+            <div class="gh-chip-star">★ 210.6K</div>
+          </a>
+          <a class="gh-chip" href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/image-enhancer" target="_blank">
+            <div class="gh-chip-l">
+              <div class="gh-chip-repo">github.com/ComposioHQ/awesome-claude-skills</div>
+              <div class="gh-chip-sub">免费技能：<b>image-enhancer</b>（一键升级产品图画质！）</div>
+            </div>
+            <div class="gh-chip-star">★ 82.0K</div>
+          </a>
+        </div>
+        <div class="gift-foot">
+          <div class="gift-tip">★ 今晚全部发在 Braden 的群里：麻坡定制 .ZIP + Anthropic 与 Composio 官方开源链接！</div>
+          <a class="copy-btn" style="background:#FFD600;text-decoration:none;display:inline-flex;align-items:center" href="free-gift-skill/furniture-upfront-drawing-spec.zip" download>下载 .ZIP ↓</a><button class="copy-btn" onclick="copyBox('skill-b', this)">复制技能 B</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "white",
+    notes: "",
+    html: `
+      <div class="center-stack" style="padding:62px 110px 90px">
+        <div class="kicker">今晚 30 秒就能亲自试玩免费技能</div>
+        <h2 class="med-head" style="margin-bottom:36px">只需 3 步。<span class="hl-purple">完全零代码。</span></h2>
+        <div class="step-list">
+          <div class="step-item"><span>1</span><div>今晚在 Braden 的麻坡 WhatsApp 群里下载 <b>.ZIP 压缩包</b>。</div></div>
+          <div class="step-item"><span>2</span><div>打开 <b>Claude &rarr; Customize &rarr; Skills &rarr; Upload ZIP</b> <i>（或直接复制贴进 ChatGPT / Gemini）</i>。</div></div>
+          <div class="step-item"><span>3</span><div>录一段 10 秒语音，或丢进 1 张草图照片 &rarr; 明天早上立刻拿来干活！</div></div>
+        </div>
+      </div>
+    `
+  },
+  {
+    theme: "purple",
+    notes: "",
+    html: `
+      <div class="center-stack" style="padding:56px 100px 84px">
+        <div class="kicker" style="margin-bottom:14px">想在现场直接把整套装进你的手提电脑？</div>
+        <h1 class="giant" style="font-size:80px">麻坡半天 <span class="hl-yellow">手把手实战工作坊</span></h1>
+        <div class="ws-grid">
+          <div class="ws-card">
+            <div class="ws-num">第一部分 &bull; SKILLS 技能</div>
+            <div class="ws-title">打造你的真实公司 SOP</div>
+            <div class="ws-desc">现场把你的追账、报价、画图与供应商比价，做成带严格 NEVER 安全刹车的 I.S.O.N. 技能包。</div>
+          </div>
+          <div class="ws-card" style="border-top-color:#EC4899">
+            <div class="ws-num" style="color:#F9A8D4">第二部分 &bull; CONNECTORS 连接器</div>
+            <div class="ws-title">直连你的日常办公软件</div>
+            <div class="ws-desc">现场安全接通 <b>Gmail、Google 日历与 Drive</b> &mdash; 不用复制粘贴，AI 直接在你邮箱里写好草稿！</div>
+          </div>
+          <div class="ws-card" style="border-top-color:#00E676">
+            <div class="ws-num" style="color:#69F0AE">第三部分 &bull; CLAUDE DUET</div>
+            <div class="ws-title">上线第 1 个安全 AI 代理</div>
+            <div class="ws-desc">开启你的<b>早上 7:45 老板早报</b> + 仅存草稿的红绿灯安全规则，所有对外发送都由老板把关！</div>
+          </div>
+        </div>
+        <div class="cta-pill">带上你的手提电脑 &bull; 马上联系 BRADEN 及团队预留席位 &rarr;</div>
+      </div>
+    `
+  }
+];
+
+let lang = 'en';
+let idx = 0;
+let gridBuiltLang = null;
 const stage = document.getElementById('stage');
 const content = document.getElementById('content');
+
+function getSlides() {
+  return lang === 'zh' ? SLIDES_ZH : SLIDES_EN;
+}
+
+function detectInitialLang() {
+  const qs = new URLSearchParams(location.search);
+  const qLang = (qs.get('lang') || '').toLowerCase();
+  if (qLang === 'zh' || qLang === 'cn' || qLang === 'zh-cn' || qLang === 'zh-hans') return 'zh';
+  if (qLang === 'en') return 'en';
+  try {
+    const saved = localStorage.getItem('muar_sharing_lang');
+    if (saved === 'zh' || saved === 'en') return saved;
+  } catch (e) {}
+  return 'en';
+}
+
+function applyUiLanguage() {
+  const t = UI[lang];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.docTitle;
+  document.body.classList.toggle('lang-zh', lang === 'zh');
+  document.getElementById('brand-foot').textContent = t.brandFoot;
+  document.getElementById('btn-prev').textContent = t.prev;
+  document.getElementById('btn-next').textContent = t.next;
+  document.getElementById('btn-grid').textContent = t.grid;
+  document.getElementById('btn-fs').textContent = t.full;
+  document.getElementById('grid-title').textContent = t.gridTitle;
+  document.getElementById('grid-close').textContent = t.gridClose;
+  document.getElementById('notes-lbl').textContent = t.notesLabel;
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+}
+
+function setLang(newLang) {
+  if (newLang !== 'en' && newLang !== 'zh') return;
+  lang = newLang;
+  try { localStorage.setItem('muar_sharing_lang', lang); } catch (e) {}
+  try {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', lang);
+    history.replaceState(null, '', url.pathname + url.search + location.hash);
+  } catch (e) {}
+  applyUiLanguage();
+  render();
+  if (document.getElementById('grid-modal').classList.contains('show')) {
+    buildGrid();
+    scaleGrid();
+  }
+}
+
+function toggleLang() {
+  setLang(lang === 'en' ? 'zh' : 'en');
+}
 
 function fit() {
   const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -1383,31 +2412,33 @@ function copyBox(id, btn) {
   const txt = el.innerText.trim();
   navigator.clipboard.writeText(txt).then(() => {
     const old = btn.textContent;
-    btn.textContent = 'COPIED ✓';
+    btn.textContent = UI[lang].copied;
     setTimeout(() => btn.textContent = old, 1800);
   });
 }
 
 function render() {
+  const slides = getSlides();
   document.querySelectorAll('#content video').forEach(v => { try { v.pause(); } catch(e){} });
-  const sl = SLIDES[idx];
+  const sl = slides[idx];
   stage.className = 't-' + sl.theme;
   content.innerHTML = sl.html;
-  const label = String(idx + 1).padStart(2, '0') + ' / ' + String(SLIDES.length).padStart(2, '0');
+  const label = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
   document.getElementById('scount').textContent = label;
   document.getElementById('btn-cnt').textContent = label;
-  document.getElementById('prog-bar').style.width = ((idx + 1) / SLIDES.length * 100) + '%';
-  document.getElementById('notes-txt').textContent = sl.notes || 'No notes for this slide.';
+  document.getElementById('prog-bar').style.width = ((idx + 1) / slides.length * 100) + '%';
+  document.getElementById('notes-txt').textContent = sl.notes || UI[lang].noNotes;
   location.hash = '#' + (idx + 1);
 }
 
-function next() { if (idx < SLIDES.length - 1) { idx++; render(); } }
+function next() { const slides = getSlides(); if (idx < slides.length - 1) { idx++; render(); } }
 function prev() { if (idx > 0) { idx--; render(); } }
-function go(n) { idx = Math.max(0, Math.min(SLIDES.length - 1, n)); render(); }
+function go(n) { const slides = getSlides(); idx = Math.max(0, Math.min(slides.length - 1, n)); render(); }
 
 function toggleNotes() {
   document.getElementById('notes-box').classList.toggle('show');
-  document.getElementById('btn-notes').classList.toggle('on');
+  const btn = document.getElementById('btn-notes');
+  if (btn) btn.classList.toggle('on');
 }
 
 function toggleFS() {
@@ -1418,32 +2449,40 @@ document.addEventListener('fullscreenchange', () => {
   document.body.classList.toggle('fs', !!document.fullscreenElement);
 });
 
+function buildGrid() {
+  const wrap = document.getElementById('grid-items');
+  wrap.innerHTML = '';
+  const slides = getSlides();
+  slides.forEach((sl, i) => {
+    const card = document.createElement('div');
+    card.className = 'g-card';
+    const previewHtml = sl.html.replace(/<video[^>]*poster="([^"]+)"[\s\S]*?<\/video>/g, '<img src="$1" style="width:100%;height:100%;object-fit:cover;display:block;" />');
+    card.innerHTML = `<div class="g-num">${String(i+1).padStart(2,'0')}</div><div class="g-inner t-${sl.theme}">${previewHtml}</div>`;
+    card.onclick = () => { go(i); toggleGrid(); };
+    wrap.appendChild(card);
+  });
+  gridBuiltLang = lang;
+}
+
+function scaleGrid() {
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.g-card').forEach((c, i) => {
+      c.classList.toggle('cur', i === idx);
+      const sc = c.clientWidth / 1920;
+      c.querySelector('.g-inner').style.transform = `scale(${sc})`;
+    });
+  });
+}
+
 function toggleGrid() {
   const m = document.getElementById('grid-modal');
   const open = !m.classList.contains('show');
-  if (open && !gridBuilt) {
-    const wrap = document.getElementById('grid-items');
-    SLIDES.forEach((sl, i) => {
-      const card = document.createElement('div');
-      card.className = 'g-card';
-      const previewHtml = sl.html.replace(/<video[^>]*poster="([^"]+)"[\s\S]*?<\/video>/g, '<img src="$1" style="width:100%;height:100%;object-fit:cover;display:block;" />');
-      card.innerHTML = `<div class="g-num">${String(i+1).padStart(2,'0')}</div><div class="g-inner t-${sl.theme}">${previewHtml}</div>`;
-      card.onclick = () => { go(i); toggleGrid(); };
-      wrap.appendChild(card);
-    });
-    gridBuilt = true;
+  if (open && gridBuiltLang !== lang) {
+    buildGrid();
   }
   m.classList.toggle('show');
   document.getElementById('btn-grid').classList.toggle('on', open);
-  if (open) {
-    requestAnimationFrame(() => {
-      document.querySelectorAll('.g-card').forEach((c, i) => {
-        c.classList.toggle('cur', i === idx);
-        const sc = c.clientWidth / 1920;
-        c.querySelector('.g-inner').style.transform = `scale(${sc})`;
-      });
-    });
-  }
+  if (open) scaleGrid();
 }
 
 document.addEventListener('keydown', e => {
@@ -1455,34 +2494,38 @@ document.addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'g') toggleGrid();
   else if (e.key.toLowerCase() === 'n') toggleNotes();
   else if (e.key.toLowerCase() === 'f') toggleFS();
+  else if (e.key.toLowerCase() === 'l') toggleLang();
   else if (e.key === 'Escape' && document.getElementById('grid-modal').classList.contains('show')) toggleGrid();
 });
 
 document.getElementById('stage-wrap').addEventListener('click', e => {
-  if (e.target.closest('a') || e.target.closest('button') || e.target.closest('video') || e.target.closest('.vid-phone') || e.target.closest('.lvid-player') || e.target.closest('.gift-box') || e.target.closest('#hud')) return;
+  if (e.target.closest('a') || e.target.closest('button') || e.target.closest('video') || e.target.closest('.vid-phone') || e.target.closest('.lvid-player') || e.target.closest('.gift-box') || e.target.closest('#hud') || e.target.closest('#lang-float')) return;
   if (e.clientX > window.innerWidth * 0.35) next(); else prev();
 });
-
 
 // Mobile swipe support for phone viewers
 let touchX = 0;
 document.getElementById('stage-wrap').addEventListener('touchstart', e => {
-  if (e.target.closest('video') || e.target.closest('#hud')) return;
+  if (e.target.closest('video') || e.target.closest('#hud') || e.target.closest('#lang-float')) return;
   touchX = e.changedTouches[0].screenX;
 }, { passive: true });
 document.getElementById('stage-wrap').addEventListener('touchend', e => {
-  if (!touchX || e.target.closest('video') || e.target.closest('#hud')) return;
+  if (!touchX || e.target.closest('video') || e.target.closest('#hud') || e.target.closest('#lang-float')) return;
   const dx = e.changedTouches[0].screenX - touchX;
   touchX = 0;
   if (dx < -50) next(); else if (dx > 50) prev();
 }, { passive: true });
 
 window.addEventListener('hashchange', () => {
+  const slides = getSlides();
   const h = parseInt(location.hash.replace('#',''), 10);
-  if (h >= 1 && h <= SLIDES.length && h - 1 !== idx) { idx = h - 1; render(); }
+  if (h >= 1 && h <= slides.length && h - 1 !== idx) { idx = h - 1; render(); }
 });
+
+lang = detectInitialLang();
+applyUiLanguage();
 const h = parseInt(location.hash.replace('#',''), 10);
-if (h >= 1 && h <= SLIDES.length) idx = h - 1;
+if (h >= 1 && h <= getSlides().length) idx = h - 1;
 fit();
 render();
 </script>
